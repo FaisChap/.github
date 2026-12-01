@@ -1,0 +1,7 @@
+{
+  "name": "FaisChap TypeScript CI",
+  "description": "Locked install, lint, type check, tests and build for FaisChap TypeScript projects. Expects lint, typecheck, test and build npm scripts and an .nvmrc file.",
+  "iconName": "nodejs",
+  "categories": ["TypeScript", "JavaScript"],
+  "filePatterns": ["package.json$"]
+}

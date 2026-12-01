@@ -1,0 +1,7 @@
+{
+  "name": "FaisChap Go CI",
+  "description": "Formatting, vet, race-enabled tests, build and vulnerability checks for FaisChap Go services.",
+  "iconName": "go",
+  "categories": ["Go"],
+  "filePatterns": ["go.mod$"]
+}
