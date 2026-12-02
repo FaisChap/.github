@@ -1,52 +1,50 @@
 # .github
 
-Organization-level defaults for the [FaisChap](https://github.com/FaisChap) GitHub organization.
+Paramètres par défaut de l'organisation GitHub [FaisChap](https://github.com/FaisChap).
 
-> This repository is **public**. It must never contain confidential product specifications, financial targets, infrastructure details, credentials or private endpoints. Internal documentation lives in the private `docs` repository.
+> Ce repository est **public**. Il ne doit jamais contenir de spécifications produit confidentielles, d'objectifs financiers, de détails d'infrastructure, d'identifiants ni d'endpoints privés. La documentation interne se trouve dans le repository privé `docs`.
 
-## Purpose
+## Objet
 
-- Organization profile shown on the FaisChap GitHub page (`profile/README.md`).
-- Default community health files inherited by repositories that do not define their own (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, issue and pull request templates).
-- Reusable GitHub Actions workflow templates (`workflow-templates/`).
-- Public reference of FaisChap engineering principles for humans and AI agents (`AGENTS.md`).
+- Profil de l'organisation affiché sur la page GitHub de FaisChap (`profile/README.md`).
+- Fichiers communautaires par défaut hérités par les repositories qui n'en définissent pas (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, modèles de tickets et de pull requests).
+- Modèles de workflows GitHub Actions réutilisables (`workflow-templates/`).
+- Référence publique des principes d'ingénierie de FaisChap pour les humains et les agents IA (`AGENTS.md`).
 
-## Product context
+## Contexte produit
 
-FaisChap is a social commerce and live commerce platform initiated by GENIUS GROUPS SAS. Initial market: Côte d'Ivoire. See `profile/README.md` for the public introduction.
+FaisChap est une plateforme sociale, vidéo et transactionnelle initiée par GENIUS GROUPS SAS. Marché initial : Côte d'Ivoire. Présentation publique : `profile/README.md`.
 
-## Scope and responsibilities
+## Périmètre
 
-| In scope | Out of scope |
+| Dans le périmètre | Hors périmètre |
 | --- | --- |
-| Public organization profile | Product source code |
-| Default community health files | Internal product and business documentation |
-| Workflow templates | Infrastructure configuration |
-| Public engineering principles | Secrets, credentials, private endpoints |
+| Profil public de l'organisation | Code source du produit |
+| Fichiers communautaires par défaut | Documentation produit et métier interne |
+| Modèles de workflows | Configuration d'infrastructure |
+| Principes d'ingénierie publics | Secrets, identifiants, endpoints privés |
 
-## Technology stack
+## Stack technique
 
-Markdown, YAML (GitHub issue forms and GitHub Actions workflow templates).
+Markdown, YAML (formulaires de tickets GitHub et modèles de workflows GitHub Actions).
 
-## Architecture overview
+## Organisation des repositories
 
-FaisChap uses a multi-repository organization:
-
-| Repository | Responsibility |
+| Repository | Responsabilité |
 | --- | --- |
-| `.github` | Organization profile, standards and workflow templates (this repository) |
-| `core-api` | Go backend: business domains and transactional engine |
-| `customer-mobile` | React Native application for buyers and merchants |
-| `customer-web` | Next.js public marketplace and web live shopping |
-| `seller-studio` | Next.js merchant management portal |
-| `admin-portal` | Next.js internal administration platform |
-| `shared-sdk` | TypeScript API client and generated API contracts |
-| `infrastructure` | Infrastructure as code and operational tooling |
-| `docs` | Internal knowledge base and architecture decisions |
+| `.github` | Profil, standards et modèles de workflows de l'organisation (ce repository) |
+| `core-api` | Backend Go : domaines métier et moteur transactionnel |
+| `customer-mobile` | Application React Native : vidéo, achat et vente |
+| `customer-web` | Expérience Web Next.js : vidéo, boutiques, lives et achat |
+| `seller-studio` | Portail marchand Next.js |
+| `admin-portal` | Plateforme d'administration interne Next.js |
+| `shared-sdk` | Client API TypeScript et contrats d'API générés |
+| `infrastructure` | Configuration de déploiement et outillage opérationnel |
+| `docs` | Base de connaissance interne et décisions d'architecture |
 
-All repositories except `.github` are private.
+Tous les repositories sauf `.github` sont privés.
 
-## Directory structure
+## Structure des répertoires
 
 ```text
 .
@@ -66,10 +64,9 @@ All repositories except `.github` are private.
 └── workflow-templates/
 ```
 
-## Prerequisites
+## Prérequis
 
-- Git.
-- Node.js 22 or later, only to run the Markdown linter locally.
+Git. Node.js 22 ou plus uniquement pour exécuter localement le lint Markdown, ce qui est facultatif.
 
 ## Installation
 
@@ -77,47 +74,47 @@ All repositories except `.github` are private.
 git clone https://github.com/FaisChap/.github.git
 ```
 
-No dependencies need to be installed.
+Aucune dépendance à installer.
 
-## Environment variables
+## Variables d'environnement
 
-None.
+Aucune.
 
-## Development commands
+## Commandes
 
 ```sh
 npx --yes markdownlint-cli2 "**/*.md"
 ```
 
-## Testing
+## Tests
 
-The `Docs CI` workflow lints Markdown on every pull request and on pushes to `main`. Workflow templates are validated by using them in the product repositories.
+Le workflow `Docs CI` vérifie le Markdown à chaque push sur `main`. Les modèles de workflows sont validés par leur utilisation dans les repositories produit.
 
-## Integration points
+## Points d'intégration
 
-- GitHub renders `profile/README.md` on the organization page.
-- GitHub applies the community health files and issue/PR templates to every organization repository that does not override them.
-- GitHub offers `workflow-templates/` when creating a workflow in an organization repository. Templates in a public `.github` repository are available to private repositories of the organization.
+- GitHub affiche `profile/README.md` sur la page de l'organisation.
+- GitHub applique les fichiers communautaires et les modèles de tickets et de pull requests aux repositories qui ne les redéfinissent pas.
+- GitHub propose `workflow-templates/` lors de la création d'un workflow dans un repository de l'organisation.
 
-## Contribution guidelines
+## Contribution
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Changes go through pull requests using Conventional Commits.
+Voir [CONTRIBUTING.md](CONTRIBUTING.md). Pendant la phase MVP, les modifications sont commitées directement sur `main` en Conventional Commits.
 
-## Security considerations
+## Sécurité
 
-- This repository is public: review every change for confidential content before merging.
-- Report vulnerabilities according to [SECURITY.md](SECURITY.md).
+- Ce repository est public : relire chaque modification pour s'assurer qu'aucun contenu confidentiel n'est publié.
+- Signaler les vulnérabilités selon [SECURITY.md](SECURITY.md).
 
-## Current implementation status
+## État
 
-| Item | Status |
+| Élément | État |
 | --- | --- |
-| Organization profile | Implemented |
-| Community health files | Implemented |
-| Issue and pull request templates | Implemented |
-| Go and TypeScript workflow templates | Implemented |
-| Official contact channels, brand assets | Not defined — pending GENIUS GROUPS SAS decision |
+| Profil de l'organisation | En place |
+| Fichiers communautaires | En place |
+| Modèles de tickets et de pull requests | En place |
+| Modèles de workflows Go et TypeScript | En place |
+| Canaux de contact officiels, éléments de marque | Non définis — en attente de décision de GENIUS GROUPS SAS |
 
-## Proprietary notice
+## Mention de propriété
 
-Copyright © GENIUS GROUPS SAS. All rights reserved. No open-source license is granted.
+Copyright © GENIUS GROUPS SAS. Tous droits réservés. Aucune licence open source n'est accordée.

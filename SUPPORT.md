@@ -1,11 +1,11 @@
 # Support
 
-## Contributors
+## Contributeurs
 
-- **Bugs and feature requests:** open an issue in the relevant repository using the provided templates.
-- **Engineering questions:** consult the repository `README.md`, `AGENTS.md` and the internal `docs` repository first, then open an issue.
-- **Security vulnerabilities:** follow [SECURITY.md](SECURITY.md). Do not open a public issue.
+- **Anomalies et demandes de fonctionnalités :** ouvrez un ticket dans le repository concerné avec les modèles fournis.
+- **Questions d'ingénierie :** consultez d'abord le `README.md`, le `AGENTS.md` du repository et le repository interne `docs`, puis ouvrez un ticket.
+- **Vulnérabilités de sécurité :** suivez [SECURITY.md](SECURITY.md). N'ouvrez pas de ticket public.
 
-## Customers and merchants
+## Clients et marchands
 
-GitHub is not a customer support channel. Official FaisChap customer and merchant support channels have not been published yet. Do not share personal, order or payment information in GitHub issues.
+GitHub n'est pas un canal de support client. Les canaux officiels de support des clients et des marchands de FaisChap ne sont pas encore publiés. Ne partagez aucune information personnelle, de commande ou de paiement dans les tickets GitHub.

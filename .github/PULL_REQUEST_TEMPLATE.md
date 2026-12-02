@@ -1,34 +1,36 @@
-## Summary
+<!-- Pendant la phase MVP, le développement se fait directement sur main : les pull requests ne sont utilisées que sur autorisation explicite. -->
 
-<!-- What does this change do and why? -->
+## Résumé
 
-## Related issue
+<!-- Que fait cette modification et pourquoi ? -->
 
-<!-- e.g. Closes #123 -->
+## Ticket lié
 
-## Type of change
+<!-- par exemple Closes #123 -->
 
-- [ ] Feature
-- [ ] Bug fix
-- [ ] Refactoring
+## Type de modification
+
+- [ ] Fonctionnalité
+- [ ] Correction
+- [ ] Refactorisation
 - [ ] Documentation
-- [ ] CI / tooling
+- [ ] CI / outillage
 
-## Verification
+## Vérification
 
-<!-- Commands run and their results. -->
+<!-- Vérifications exécutées (CI, déploiement, endpoints) et résultats. -->
 
-- [ ] Lint, type-check and tests pass locally
-- [ ] Tests added or updated for changed behavior
+- [ ] Lint, typage et tests passent
+- [ ] Tests ajoutés ou mis à jour pour le comportement modifié
 
-## Checklist
+## Liste de contrôle
 
-- [ ] I read the repository `AGENTS.md`
-- [ ] No secrets, credentials or confidential data are included
-- [ ] No unapproved business rule or financial parameter is hardcoded
-- [ ] Documentation is updated where behavior, configuration or architecture changed
-- [ ] New dependencies are justified in the summary
+- [ ] J'ai lu le `AGENTS.md` du repository
+- [ ] Aucun secret, identifiant ni contenu confidentiel n'est inclus
+- [ ] Aucune règle métier non approuvée ni paramètre financier n'est codé en dur
+- [ ] La documentation est mise à jour, en français, si le comportement, la configuration ou l'architecture change
+- [ ] Les nouvelles dépendances sont justifiées dans le résumé
 
-## Assumptions, limitations and open questions
+## Hypothèses, limites et questions ouvertes
 
-<!-- List anything a reviewer must know. Write "None" if not applicable. -->
+<!-- Tout ce qu'un relecteur doit savoir. Écrire « Aucune » si sans objet. -->

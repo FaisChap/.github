@@ -1,57 +1,56 @@
-# Contributing to FaisChap
+# Contribuer à FaisChap
 
-FaisChap repositories are proprietary and developed by authorized contributors of GENIUS GROUPS SAS. These rules apply to every repository in the organization unless a repository defines stricter ones.
+Les repositories FaisChap sont propriétaires et développés par des contributeurs autorisés de GENIUS GROUPS SAS. Ces règles s'appliquent à chaque repository de l'organisation, sauf si un repository en définit de plus strictes.
 
-## Before you start
+## Avant de commencer
 
-1. Read the repository `README.md` and `AGENTS.md`.
-2. Check the internal `docs` repository for the relevant business rules and Architecture Decision Records.
-3. Make sure the work is tracked by an issue with an agreed scope.
+1. Lire le `README.md` et le `AGENTS.md` du repository.
+2. Consulter le repository interne `docs` : règles fondamentales du produit, politique de développement et de déploiement, règles métier et Architecture Decision Records.
+3. S'assurer que le travail a un périmètre convenu.
 
-## Workflow
+## Flux de travail (phase MVP)
 
-1. Create a branch from `main`:
-   - `feat/<feature-name>`
-   - `fix/<issue-name>`
-   - `refactor/<module-name>`
-   - `docs/<topic>`
-   - `chore/<topic>`
-2. Make small, focused commits using [Conventional Commits](https://www.conventionalcommits.org/).
-3. Run the repository's lint, type-check, test and build commands locally.
-4. Open a pull request and fill in the template.
-5. Address review comments. Pull requests are squash-merged and the branch is deleted.
+Jusqu'à la livraison officielle du MVP, `main` est l'unique branche de développement.
 
-Direct pushes to `main` are reserved for initial repository bootstrap.
+1. Vérifier `git status` et se placer sur `main`.
+2. Synchroniser : `git pull --rebase origin main`.
+3. Faire des commits petits et cohérents en [Conventional Commits](https://www.conventionalcommits.org/).
+4. Relire le diff complet.
+5. Pousser directement sur `main`.
+6. Vérifier la CI distante et, pour une application déployable, le déploiement et son bon fonctionnement.
 
-## Commit messages
+Aucune feature branch ni pull request de routine pendant la phase MVP. Pas de force-push ni de réécriture de l'historique partagé.
+
+## Messages de commit
 
 ```text
-<type>(<optional scope>): <summary>
+<type>(<portée facultative>): <résumé>
 ```
 
-Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `chore`, `revert`.
+Types : `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `chore`, `style`, `revert`. Le message décrit le changement réel, pas l'outil qui l'a produit.
 
-## Pull request expectations
+## Attentes
 
-- One logical change per pull request.
-- Tests added or updated for changed behavior.
-- Documentation updated when behavior, configuration or architecture changes.
-- No secrets, credentials, personal data or production data.
-- New dependencies are justified in the description.
-- Significant architectural choices are recorded as an ADR in `docs`.
+- Une modification logique par commit.
+- Tests ajoutés ou mis à jour pour tout comportement modifié ; vérifications exécutées dans la CI distante.
+- Documentation mise à jour, en français, lorsque le comportement, la configuration ou l'architecture change.
+- Aucun secret, identifiant, donnée personnelle ou donnée de production.
+- Nouvelles dépendances justifiées.
+- Choix d'architecture significatifs consignés en ADR dans `docs`.
 
-## Engineering standards
+## Standards d'ingénierie
 
-- English for code, identifiers and technical documentation.
-- Semantic Versioning for versioned artifacts.
-- API contracts are defined in OpenAPI and owned by `core-api`.
-- Monetary amounts are integers in the smallest currency unit with an explicit currency.
-- Authorization, validation and payment security controls are never bypassed, including in tests and local tooling.
+- Documentation Markdown en français ; identifiants de code, routes et entités techniques en anglais.
+- Semantic Versioning pour les artefacts versionnés.
+- Contrats d'API définis en OpenAPI et détenus par `core-api`.
+- Montants monétaires en entiers dans la plus petite unité de la devise, avec devise explicite.
+- Les contrôles d'autorisation, de validation et de sécurité des paiements ne sont jamais contournés, y compris dans les tests et l'outillage.
+- Aucun environnement d'exécution local n'est imposé : les validations sont réalisées à distance.
 
-## AI-assisted contributions
+## Contributions assistées par IA
 
-AI agents follow the same rules as human contributors and the operating rules in `AGENTS.md`. The person who opens the pull request is accountable for its content.
+Les agents IA suivent les mêmes règles que les contributeurs humains et les règles de `AGENTS.md`. Aucune attribution promotionnelle d'outil IA n'est ajoutée aux commits ou métadonnées de collaboration. La personne qui pousse un commit en est responsable.
 
-## Intellectual property
+## Propriété intellectuelle
 
-All contributions are the property of GENIUS GROUPS SAS. Do not include third-party code whose license is incompatible with proprietary use.
+Toutes les contributions sont la propriété de GENIUS GROUPS SAS. N'incluez aucun code tiers dont la licence est incompatible avec un usage propriétaire.

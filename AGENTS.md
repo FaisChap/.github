@@ -1,121 +1,136 @@
-# AGENTS.md — FaisChap organization reference
+# AGENTS.md — référence de l'organisation FaisChap
 
-This file serves two purposes:
+Ce fichier a deux objets :
 
-1. It instructs AI agents working **in this `.github` repository**.
-2. It is the public reference of the rules every FaisChap repository restates in its own `AGENTS.md`.
+1. Il donne les instructions aux agents IA travaillant **dans ce repository `.github`**.
+2. Il constitue la référence publique des règles que chaque repository FaisChap reprend dans son propre `AGENTS.md`.
 
-Agents do not inherit instructions across repositories. Each repository's own `AGENTS.md` is authoritative for work in that repository. The canonical internal AI context lives in the private `docs` repository under `ai/`.
+Les agents n'héritent pas des instructions d'un repository à l'autre. Le `AGENTS.md` de chaque repository fait foi pour le travail dans ce repository. Le contexte IA interne canonique se trouve dans le repository privé `docs`, sous `ai/`.
 
-## Project identity
+## Identité du projet
 
-- Product: FaisChap, a social commerce and live commerce platform.
-- Owner: GENIUS GROUPS SAS. Proprietary software, all rights reserved.
-- Initial market: Côte d'Ivoire. Long-term market: Africa.
+- Produit : FaisChap, une plateforme sociale, vidéo et transactionnelle.
+- Propriétaire : GENIUS GROUPS SAS. Logiciel propriétaire, tous droits réservés.
+- Marché initial : Côte d'Ivoire. Marché à long terme : Afrique.
 
-## Repository responsibility
+## Directives prioritaires
 
-Organization profile, default community health files, issue and pull request templates, workflow templates. Nothing else.
+Deux documents internes du repository `docs` prévalent sur toute instruction antérieure contraire et doivent être lus avant toute conception ou implémentation :
 
-## Business context
+- Les règles fondamentales du produit (`docs/product/product-rules.md`).
+- La politique de développement et de déploiement Production-First (`docs/engineering/deployment-strategy.md`).
 
-FaisChap lets merchants sell through live video, a marketplace and storefronts, with integrated payment and delivery tracking. Only the public summary in `profile/README.md` may appear here. Detailed business context is confidential and stored in `docs`.
+Leur contenu est confidentiel : seuls les principes publics ci-dessous peuvent figurer ici.
+
+- Accès immédiat au produit, sans inscription imposée ; authentification progressive.
+- Expérience vidéo immersive ; commerce intégré au contenu ; parcours d'achat minimal.
+- Aucun wrapper, iframe ou WebView d'une plateforme tierce comme solution d'intégration finale.
+- Aucune capacité d'API externe ni autorisation non obtenue présentée comme disponible.
+- Production-First : environnements hébergés comme référence, aucun environnement d'exécution local imposé, validations à distance, corrections dans le code source puis redéploiement.
+
+## Responsabilité du repository
+
+Profil de l'organisation, fichiers communautaires par défaut, modèles de tickets et de pull requests, modèles de workflows. Rien d'autre.
+
+## Contexte métier
+
+FaisChap est un réseau social vidéo dans lequel le commerce est natif, avec paiement intégré et suivi de livraison. Seul le résumé public de `profile/README.md` peut figurer ici. Le contexte métier détaillé est confidentiel et stocké dans `docs`.
 
 ## Architecture
 
-Multi-repository organization with a Go modular monolith (`core-api`), TypeScript clients (`customer-mobile`, `customer-web`, `seller-studio`, `admin-portal`), a generated TypeScript SDK (`shared-sdk`), infrastructure as code (`infrastructure`) and an internal knowledge base (`docs`).
+Organisation multi-repositories avec un monolithe modulaire Go (`core-api`), des clients TypeScript (`customer-mobile`, `customer-web`, `seller-studio`, `admin-portal`), un SDK TypeScript généré (`shared-sdk`), l'outillage d'infrastructure (`infrastructure`) et une base de connaissance interne (`docs`).
 
-See `README.md` for the repository map.
+Voir `README.md` pour la carte des repositories.
 
-## Directory structure
+## Structure des répertoires
 
-See the tree in `README.md`.
+Voir l'arborescence du `README.md`.
 
-## Development commands
+## Commandes de développement
 
 `npx --yes markdownlint-cli2 "**/*.md"`
 
-## Coding conventions
+## Conventions
 
-- English for all documentation and identifiers.
-- Markdown must pass the repository markdownlint configuration.
-- GitHub Actions: least-privilege `permissions`, third-party actions pinned to full commit SHAs with the version in a trailing comment.
-- Conventional Commits for all commit messages.
-- All development takes place directly on `main` during the MVP development phase.
-- Keep changes focused, incremental, atomic and independently verifiable.
+- Documentation Markdown en français ; identifiants techniques en anglais.
+- Le Markdown doit respecter la configuration markdownlint du repository.
+- GitHub Actions : `permissions` au moindre privilège, actions tierces épinglées par SHA de commit complet avec la version en commentaire.
+- Conventional Commits pour tous les messages de commit.
+- Tout le développement se fait directement sur `main` pendant la phase de développement du MVP.
+- Modifications ciblées, incrémentales, atomiques et vérifiables indépendamment.
 
-## Git workflow — MVP phase
+## Flux Git — phase MVP
 
-FaisChap adopts a **Single Branch Development Strategy** until the official delivery and acceptance of the MVP.
+FaisChap adopte une **stratégie de développement sur branche unique** jusqu'à la livraison et l'acceptation officielles du MVP.
 
-The `main` branch is the sole authorized development branch across all FaisChap repositories during this phase.
+La branche `main` est l'unique branche de développement autorisée dans tous les repositories FaisChap pendant cette phase.
 
-### Mandatory rules
+### Règles obligatoires
 
-- Work exclusively on `main`.
-- Commit and push changes directly to `main`.
-- Do not create feature branches.
-- Do not create fix, refactor, documentation, chore, release, staging or development branches.
-- Do not create temporary branches for individual tasks or AI agent sessions.
-- Do not open pull requests for routine development during the MVP phase.
-- Do not configure branch protection rules that require pull requests or prevent authorized direct pushes to `main`.
-- Do not create additional branches unless explicitly authorized by the project owner.
-- Never delete existing branches without explicit authorization.
-- Never force-push to `main`.
-- Never rewrite shared commit history.
-- Never bypass existing repository security controls.
+- Travailler exclusivement sur `main`.
+- Commiter et pousser directement sur `main`.
+- Ne pas créer de feature branches.
+- Ne pas créer de branches de correction, refactorisation, documentation, maintenance, publication, staging ou développement.
+- Ne pas créer de branches temporaires pour des tâches individuelles ou des sessions d'agents IA.
+- Ne pas ouvrir de pull requests pour le développement courant pendant la phase MVP.
+- Ne pas configurer de règles de protection de branche exigeant des pull requests ou empêchant les pushs directs autorisés sur `main`.
+- Ne pas créer de branche supplémentaire sans autorisation explicite du propriétaire du projet.
+- Ne jamais supprimer de branche existante sans autorisation explicite.
+- Ne jamais forcer un push sur `main`.
+- Ne jamais réécrire l'historique partagé.
+- Ne jamais contourner les contrôles de sécurité existants du repository.
 
-### Before starting work
+### Avant de commencer
 
-Every contributor must:
+Chaque contributeur doit :
 
-1. Verify the repository's current Git status.
-2. Confirm that the active branch is `main`.
-3. Inspect existing local modifications and preserve unrelated work.
-4. Synchronize with the latest remote changes.
-5. Review the relevant implementation and documentation.
+1. Vérifier l'état Git actuel du repository.
+2. Confirmer que la branche active est `main`.
+3. Examiner les modifications locales existantes et préserver le travail sans rapport.
+4. Se synchroniser avec les dernières modifications distantes.
+5. Examiner l'implémentation et la documentation concernées.
 
-### Before committing and pushing
+### Avant de commiter et de pousser
 
-Every contributor must:
+Chaque contributeur doit :
 
-1. Review the complete diff.
-2. Execute applicable formatting, linting, testing and build commands.
-3. Verify that no credentials, sensitive data or unintended files are included.
-4. Stage only files relevant to the current task.
-5. Create a meaningful Conventional Commit.
-6. Verify that the remote branch has not introduced conflicting changes.
-7. Push directly to `main`.
-8. Verify the resulting remote commit and applicable CI status.
+1. Relire le diff complet.
+2. Exécuter les commandes de formatage, lint, tests et build applicables, ou s'assurer qu'elles s'exécutent dans la CI distante.
+3. Vérifier qu'aucun identifiant, donnée sensible ou fichier non voulu n'est inclus.
+4. N'indexer que les fichiers liés à la tâche en cours.
+5. Créer un commit Conventional Commits explicite.
+6. Vérifier que la branche distante n'a pas introduit de modifications conflictuelles.
+7. Pousser directement sur `main`.
+8. Vérifier le commit distant obtenu et l'état de la CI applicable.
 
-If conflicts occur, resolve them carefully without overwriting another contributor's work.
+En cas de conflit, le résoudre avec soin sans écraser le travail d'un autre contributeur.
 
-If an existing repository rule prevents direct pushes to `main`, report the blocker. Do not silently disable security controls or create an unauthorized alternative branch.
+Si une règle existante du repository empêche les pushs directs sur `main`, signaler le blocage. Ne pas désactiver silencieusement un contrôle de sécurité ni créer une branche alternative non autorisée.
 
-### Parallel development
+### Développement parallèle
 
-Multiple developers and agents may contribute to the same repository, but they must maintain strict task isolation.
+Plusieurs développeurs et agents peuvent contribuer au même repository, à condition de maintenir une stricte isolation des tâches.
 
-- Avoid concurrent modifications to the same files or business modules.
-- Synchronize with remote changes frequently.
-- Keep commits small and focused.
-- Coordinate changes affecting shared API contracts, database migrations and financial business rules.
-- Stop and report conflicts that cannot be safely resolved.
-- Never use destructive Git commands to resolve synchronization issues.
+- Éviter les modifications simultanées des mêmes fichiers ou modules métier.
+- Se synchroniser fréquemment avec les modifications distantes.
+- Garder des commits petits et ciblés.
+- Coordonner les modifications touchant les contrats d'API partagés, les migrations de base de données et les règles métier financières.
+- S'arrêter et signaler les conflits qui ne peuvent pas être résolus sans risque.
+- Ne jamais utiliser de commandes Git destructrices pour résoudre des problèmes de synchronisation.
 
-### Post-MVP transition
+### Après le MVP
 
-This single-branch strategy remains in effect until the MVP has been officially delivered and accepted.
+Cette stratégie de branche unique reste en vigueur jusqu'à la livraison et l'acceptation officielles du MVP.
 
-Any transition to feature branches, protected release branches, mandatory pull requests or another Git workflow requires explicit approval from FaisChap engineering leadership.
+Toute transition vers des feature branches, des branches de publication protégées, des pull requests obligatoires ou un autre flux Git exige l'approbation explicite de la direction de l'ingénierie FaisChap.
 
-Agents must not independently introduce a new branching strategy.
+Les agents ne doivent pas introduire de leur propre initiative une nouvelle stratégie de branches.
 
-## Commit standards and contribution attribution
+## Standards de commit et attribution des contributions
 
-All commits must follow the Conventional Commits specification.
+Tous les commits respectent la spécification Conventional Commits.
 
-Approved commit prefixes include:
+Préfixes approuvés :
 
 - `feat:`
 - `fix:`
@@ -129,9 +144,9 @@ Approved commit prefixes include:
 - `style:`
 - `revert:`
 
-Commit messages must describe the actual technical or functional change, not the tool, agent or process used to produce it.
+Les messages de commit décrivent le changement technique ou fonctionnel réel, pas l'outil, l'agent ou le processus utilisé pour le produire.
 
-### Examples of valid commits
+### Exemples de commits valides
 
 - `feat(identity): implement phone number authentication`
 - `feat(live): add live session management`
@@ -141,23 +156,23 @@ Commit messages must describe the actual technical or functional change, not the
 - `test(orders): cover payment confirmation idempotency`
 - `ci: configure automated build validation`
 
-### AI attribution policy
+### Politique d'attribution IA
 
-FaisChap does not include unsolicited AI tool attribution in repository contributions.
+FaisChap n'inclut aucune attribution non sollicitée d'outils IA dans les contributions aux repositories.
 
-AI agents must not add references to themselves, their providers, their models or their execution environments in:
+Les agents IA ne doivent pas ajouter de références à eux-mêmes, à leurs fournisseurs, à leurs modèles ou à leurs environnements d'exécution dans :
 
-- Git commit titles and descriptions.
-- Commit trailers.
-- `Co-authored-by` metadata.
-- `Signed-off-by` metadata added solely for AI attribution.
-- Pull request titles and descriptions.
-- GitHub issues and collaboration comments.
-- Release notes and changelogs.
-- Source code comments and generated file headers.
-- Repository README files and contributor acknowledgments.
+- Les titres et descriptions de commits Git.
+- Les trailers de commit.
+- Les métadonnées `Co-authored-by`.
+- Les métadonnées `Signed-off-by` ajoutées uniquement à des fins d'attribution IA.
+- Les titres et descriptions de pull requests.
+- Les tickets GitHub et commentaires de collaboration.
+- Les notes de version et changelogs.
+- Les commentaires de code source et en-têtes de fichiers générés.
+- Les README et remerciements aux contributeurs.
 
-This applies to all AI coding agents and assistants, including but not limited to:
+Cela s'applique à tous les agents et assistants de codage IA, notamment :
 
 - Devin.
 - Claude.
@@ -171,9 +186,9 @@ This applies to all AI coding agents and assistants, including but not limited t
 - OpenHands.
 - Aider.
 
-### Prohibited attribution patterns
+### Formes d'attribution interdites
 
-Do not generate commit messages or collaboration metadata containing statements such as:
+Ne pas produire de messages de commit ni de métadonnées de collaboration contenant des mentions telles que :
 
 - `Generated by Claude`
 - `Generated with Claude Code`
@@ -186,128 +201,126 @@ Do not generate commit messages or collaboration metadata containing statements 
 - `Co-authored-by: ChatGPT`
 - `Co-authored-by: Cursor`
 
-Do not add AI-related promotional links, signatures, badges, advertisements or branding to repository contributions.
+Ne pas ajouter de liens promotionnels, signatures, badges, publicités ou éléments de marque liés à l'IA dans les contributions.
 
-### Git identity and collaboration
+### Identité Git et collaboration
 
-- Use the Git identity and authenticated credentials already authorized for the working environment.
-- Do not independently modify global or local Git identity settings.
-- Do not invent contributor names or email addresses.
-- Do not impersonate employees, maintainers or organization members.
-- Do not invite AI agent accounts as repository collaborators.
-- Do not create GitHub users, teams or permissions dedicated to AI agents without explicit authorization.
-- Do not remove legitimate contributor attribution or required legal notices.
-- Do not circumvent platform-required provenance, signatures, audit logs or security disclosures.
+- Utiliser l'identité Git et les identifiants authentifiés déjà autorisés pour l'environnement de travail.
+- Ne pas modifier de sa propre initiative les paramètres d'identité Git globaux ou locaux.
+- Ne pas inventer de noms ni d'adresses e-mail de contributeurs.
+- Ne pas usurper l'identité d'employés, de mainteneurs ou de membres de l'organisation.
+- Ne pas inviter de comptes d'agents IA comme collaborateurs.
+- Ne pas créer d'utilisateurs, d'équipes ou de permissions GitHub dédiés aux agents IA sans autorisation explicite.
+- Ne pas retirer d'attribution légitime de contributeurs ni de mentions légales obligatoires.
+- Ne pas contourner la provenance, les signatures, les journaux d'audit ou les divulgations de sécurité exigés par la plateforme.
 
-Where an execution environment automatically enforces attribution that cannot be disabled through authorized configuration, report the limitation instead of falsifying contribution metadata.
+Lorsqu'un environnement d'exécution impose automatiquement une attribution qui ne peut être désactivée par une configuration autorisée, signaler la limite au lieu de falsifier les métadonnées de contribution.
 
-## Testing requirements
+## Exigences de test
 
-- Markdown lint passes.
-- A changed workflow template is exercised in at least one consuming repository before the change is considered verified.
-- All applicable checks must pass before pushing changes to `main`.
-- A failed build or test must be investigated and resolved, or explicitly reported as a blocker.
-- Never disable or weaken tests solely to make a commit pass.
+- Le lint Markdown passe.
+- Un modèle de workflow modifié est exercé dans au moins un repository consommateur avant d'être considéré comme vérifié.
+- Toutes les vérifications applicables passent avant de pousser sur `main`, ou sont exécutées par la CI distante immédiatement après.
+- Un build ou un test en échec est analysé et corrigé, ou explicitement signalé comme blocage.
+- Ne jamais désactiver ni affaiblir un test uniquement pour faire passer un commit.
 
-## Security requirements
+## Exigences de sécurité
 
-- **This repository is public.** Never add confidential specifications, pricing, budgets, financial targets, infrastructure details, internal URLs, credentials or personal data.
-- Never invent official contact addresses, domains or brand assets.
-- Never commit credentials, tokens, API keys, private certificates or environment secrets.
-- Never bypass GitHub security controls.
-- Maintain the principle of least privilege across workflows and repository operations.
+- **Ce repository est public.** Ne jamais y ajouter de spécifications confidentielles, de tarifs, de budgets, d'objectifs financiers, de détails d'infrastructure, d'URL internes, d'identifiants ni de données personnelles.
+- Ne jamais inventer d'adresses de contact, de domaines ni d'éléments de marque officiels.
+- Ne jamais commiter d'identifiants, jetons, clés d'API, certificats privés ou secrets d'environnement.
+- Ne jamais contourner les contrôles de sécurité de GitHub.
+- Appliquer le moindre privilège aux workflows et aux opérations sur les repositories.
 
-## Allowed dependencies
+## Dépendances autorisées
 
-No application runtime dependencies.
+Aucune dépendance d'exécution applicative. Ce repository contient de la documentation, de la configuration GitHub, des modèles de workflows et leurs métadonnées. Tout outillage de développement supplémentaire doit être justifié et documenté.
 
-This repository contains documentation, GitHub configuration, workflow templates and their associated metadata.
+## Frontières architecturales
 
-Any additional development tooling must be justified and documented.
+- Pas de code produit, pas de configuration d'infrastructure, pas de documentation interne.
+- Les modèles de workflows restent génériques : pas de jobs de déploiement, pas de référence à des secrets ou à des environnements.
+- Ne pas introduire de décisions d'architecture contraires à la documentation interne canonique.
 
-## Architectural boundaries
+## Points d'intégration
 
-- No product code, no infrastructure configuration, no internal documentation.
-- Workflow templates must stay generic: no deployment jobs, no references to secrets or environments.
-- Do not introduce architecture decisions that conflict with the canonical internal documentation.
-
-## Integration points
-
-GitHub organization profile, default community health file resolution and workflow template discovery.
+Profil de l'organisation GitHub, résolution des fichiers communautaires par défaut et découverte des modèles de workflows.
 
 ## Definition of Done
 
-A task is considered complete when:
+Une tâche est terminée lorsque :
 
-- Content is accurate, public-safe and written in English.
-- The implementation respects the repository's scope.
-- Markdown lint and applicable automated checks pass.
-- The complete diff has been reviewed.
-- No unrelated changes or sensitive information are included.
-- Documentation reflects the actual implementation.
-- Changes have been committed directly to `main`.
-- Commit messages follow Conventional Commits.
-- No unsolicited AI attribution has been added.
-- The remote commit has been verified.
-- Applicable CI results have been verified or their status explicitly reported.
-- `README.md` is updated when the repository structure changes.
+- Le contenu est exact, publiable et rédigé en français.
+- L'implémentation respecte le périmètre du repository.
+- Le lint Markdown et les vérifications automatisées applicables passent.
+- Le diff complet a été relu.
+- Aucune modification sans rapport ni information sensible n'est incluse.
+- La documentation reflète l'implémentation réelle.
+- Les modifications ont été commitées directement sur `main`.
+- Les messages de commit respectent Conventional Commits.
+- Aucune attribution IA non sollicitée n'a été ajoutée.
+- Le commit distant a été vérifié.
+- Les résultats de la CI applicable ont été vérifiés ou leur état explicitement signalé.
+- Le `README.md` est mis à jour lorsque la structure du repository change.
 
-A pull request is not required during the MVP development phase.
+Aucune pull request n'est requise pendant la phase de développement du MVP.
 
-## Prohibited practices
+## Pratiques interdites
 
-- Publishing confidential information.
-- Adding an open-source license without written authorization from GENIUS GROUPS SAS.
-- Assigning ownership to GitHub users or teams that do not exist.
-- Creating unauthorized Git branches.
-- Creating feature branches during the MVP phase.
-- Opening unnecessary pull requests during the MVP phase.
-- Force-pushing to `main`.
-- Rewriting shared Git history.
-- Overwriting unrelated contributor changes.
-- Committing unverified or intentionally broken implementations.
-- Adding unsolicited AI attribution to commits, source code or collaboration metadata.
-- Adding unauthorized AI accounts as repository collaborators.
-- Falsifying Git author identities or contribution records.
+- Publier des informations confidentielles.
+- Ajouter une licence open source sans autorisation écrite de GENIUS GROUPS SAS.
+- Attribuer la propriété à des utilisateurs ou équipes GitHub inexistants.
+- Créer des branches Git non autorisées.
+- Créer des feature branches pendant la phase MVP.
+- Ouvrir des pull requests inutiles pendant la phase MVP.
+- Forcer un push sur `main`.
+- Réécrire l'historique Git partagé.
+- Écraser les modifications sans rapport d'autres contributeurs.
+- Commiter des implémentations non vérifiées ou volontairement défaillantes.
+- Ajouter une attribution IA non sollicitée aux commits, au code source ou aux métadonnées de collaboration.
+- Ajouter des comptes IA non autorisés comme collaborateurs.
+- Falsifier les identités d'auteurs Git ou les historiques de contribution.
 
-## Documentation requirements
+## Exigences documentaires
 
-Keep `README.md` and this file consistent with the actual repository content.
+Maintenir `README.md` et ce fichier cohérents avec le contenu réel du repository.
 
-Every architectural or engineering policy change must be reflected in the relevant documentation.
+Toute modification d'une politique d'architecture ou d'ingénierie doit être reflétée dans la documentation concernée.
 
-Organization-wide policies must be explicitly restated in every repository's own `AGENTS.md`.
+Les politiques de l'organisation doivent être explicitement reprises dans le `AGENTS.md` de chaque repository.
 
-## Organization-wide agent operating rules
+## Règles de fonctionnement des agents de l'organisation
 
-Every AI agent working on any FaisChap repository must:
+Tout agent IA travaillant sur un repository FaisChap doit :
 
-1. Read the repository's `AGENTS.md` before making changes.
-2. Inspect existing implementations before generating new code.
-3. Consult the relevant documentation and Architecture Decision Records.
-4. Preserve established conventions.
-5. Not implement unapproved business rules.
-6. Never hardcode credentials or financial parameters.
-7. Never expose confidential information.
-8. Avoid unnecessary dependencies and abstractions.
-9. Write and execute appropriate tests.
-10. Update documentation whenever behavior or architecture changes.
-11. Report assumptions, limitations and unresolved decisions.
-12. Never present mocked implementations as production-ready.
-13. Never bypass authorization, validation or payment security controls.
-14. Not modify unrelated repositories or files.
-15. Prefer incremental, reviewable changes.
-16. Work exclusively on `main` until the official delivery and acceptance of the MVP.
-17. Never create feature branches or alternative development branches without explicit authorization.
-18. Commit and push completed, verified changes directly to `main`.
-19. Synchronize with remote changes before beginning work and before pushing commits.
-20. Preserve the work of other contributors.
-21. Use professional Conventional Commit messages.
-22. Never add unsolicited AI agent names, provider references or promotional attribution to repository contributions.
-23. Never invent contributor identities or modify Git identity settings without authorization.
-24. Verify the remote repository state after pushing changes.
-25. Never independently modify the organization's engineering governance or branching strategy.
+1. Lire le `AGENTS.md` du repository, puis les règles fondamentales du produit, avant toute modification.
+2. Examiner les implémentations existantes avant de produire du nouveau code.
+3. Consulter la documentation et les Architecture Decision Records pertinents.
+4. Préserver les conventions établies.
+5. Ne pas implémenter de règles métier non approuvées.
+6. Ne jamais coder en dur d'identifiants ni de paramètres financiers.
+7. Ne jamais exposer d'informations confidentielles.
+8. Éviter les dépendances et abstractions inutiles.
+9. Écrire et exécuter les tests appropriés.
+10. Mettre à jour la documentation, en français, dès que le comportement ou l'architecture change.
+11. Signaler les hypothèses, limites et décisions non résolues.
+12. Ne jamais présenter une implémentation simulée comme prête pour la production.
+13. Ne jamais contourner les contrôles d'autorisation, de validation ou de sécurité des paiements.
+14. Ne pas modifier de repositories ou de fichiers sans rapport.
+15. Privilégier des modifications incrémentales et vérifiables.
+16. Travailler exclusivement sur `main` jusqu'à la livraison et l'acceptation officielles du MVP.
+17. Ne jamais créer de feature branch ou de branche de développement alternative sans autorisation explicite.
+18. Commiter et pousser directement sur `main` les modifications terminées et vérifiées.
+19. Se synchroniser avec les modifications distantes avant de commencer et avant de pousser.
+20. Préserver le travail des autres contributeurs.
+21. Utiliser des messages Conventional Commits professionnels.
+22. Ne jamais ajouter de noms d'agents IA, de références à leurs fournisseurs ni d'attribution promotionnelle non sollicités.
+23. Ne jamais inventer d'identités de contributeurs ni modifier les paramètres d'identité Git sans autorisation.
+24. Vérifier l'état du repository distant après chaque push.
+25. Ne jamais modifier de sa propre initiative la gouvernance d'ingénierie ou la stratégie de branches de l'organisation.
+26. Pour une modification déployable, vérifier son exécution sur l'environnement hébergé avant de la considérer comme terminée.
+27. Ne jamais modifier directement un conteneur en production comme solution permanente ni exposer de secret d'infrastructure.
 
-These rules apply to all FaisChap repositories and all AI-assisted engineering workflows.
+Ces règles s'appliquent à tous les repositories FaisChap et à tous les flux d'ingénierie assistés par IA.
 
-**GENIUS GROUPS SAS — All rights reserved.**
+**GENIUS GROUPS SAS — Tous droits réservés.**

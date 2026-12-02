@@ -1,51 +1,53 @@
 # FaisChap
 
-**Social commerce infrastructure for Africa.**
-A GENIUS GROUPS SAS company.
+**Infrastructure de commerce social pour l'Afrique.**
+Une initiative de GENIUS GROUPS SAS.
 
-FaisChap is a social and transactional ecosystem that lets merchants turn their smartphones into interactive storefronts and their audiences into customers. It combines live shopping, a marketplace, merchant tooling and secure digital transactions in a single mobile-first experience.
+FaisChap est un réseau social vidéo dans lequel le commerce est natif. On y regarde, on découvre, on interagit et on achète, sans rupture : chaque contenu peut devenir une opportunité commerciale et chaque créateur un vendeur. Les marchands transforment leur smartphone et leurs vidéos en vitrine interactive, et leur audience en clientèle.
 
 ## Mission
 
-Simplify how African consumers, merchants and creators discover, buy, sell and distribute products.
+Simplifier la manière dont les consommateurs, marchands et créateurs africains découvrent, achètent, vendent et distribuent des produits.
 
 ## Vision
 
-Build Africa's leading social commerce infrastructure by combining commerce, entertainment, communities and digital transactions.
+Construire la principale infrastructure de commerce social en Afrique en associant contenu, divertissement, communautés et transactions numériques.
 
-## Relationship with GENIUS GROUPS SAS
+## Relation avec GENIUS GROUPS SAS
 
-FaisChap is a product initiative started and operated by GENIUS GROUPS SAS. The initial market is Côte d'Ivoire, with a long-term pan-African ambition.
+FaisChap est une initiative produit lancée et opérée par GENIUS GROUPS SAS. Le marché initial est la Côte d'Ivoire, avec une ambition panafricaine à long terme.
 
-## Product ecosystem
+## Écosystème produit
 
-| Domain | Purpose |
+| Domaine | Objet |
 | --- | --- |
-| FaisChap Live | Interactive live shopping |
-| FaisChap Market | Product discovery and marketplace |
-| FaisChap Business | Merchant management tools |
-| FaisChap Clips | Shoppable short-form videos |
-| FaisChap Creators | Creator and affiliate commerce |
-| FaisChap Wholesale | B2B and wholesale commerce |
-| FaisChap Ads | Sponsored commercial visibility |
-| FaisChap Delivery | Logistics orchestration |
+| Flux vidéo FaisChap | Vidéos verticales sociales et commerciales |
+| FaisChap Live | Live shopping interactif |
+| FaisChap Market | Achat de produits depuis les contenus et les boutiques |
+| FaisChap Business | Outils de gestion et de création pour les marchands |
+| FaisChap Creators | Commerce des créateurs et affiliation |
+| FaisChap Wholesale | Commerce de gros |
+| FaisChap Ads | Visibilité commerciale sponsorisée |
+| FaisChap Delivery | Orchestration logistique |
 
-These are business domains of one ecosystem, not necessarily separate applications. Availability of each domain depends on the product roadmap.
+Ce sont des domaines d'un même écosystème, pas nécessairement des applications séparées. Leur disponibilité dépend de la feuille de route.
 
-## Engineering philosophy
+## Philosophie d'ingénierie
 
-- **Mobile-first and low-bandwidth-first.** The product must work on unstable mobile networks.
-- **Transactional integrity.** Money, orders and inventory are handled with explicit, auditable and idempotent operations.
-- **Simplicity before scale.** A modular monolith with clear domain boundaries, extracted into services only when justified.
-- **Security by design.** Least privilege, no secrets in source control, reviewed changes.
-- **Documented decisions.** Significant technical choices are recorded as Architecture Decision Records.
-- **Human and AI collaboration.** Every repository carries explicit engineering context for engineers and AI agents.
+- **Accès immédiat et simplicité radicale.** La complexité appartient au système, la simplicité à l'utilisateur.
+- **Mobile d'abord, faible bande passante d'abord.** Le produit doit fonctionner sur des réseaux mobiles instables.
+- **Intégrité transactionnelle.** Argent, commandes et stocks sont traités par des opérations explicites, auditables et idempotentes.
+- **Production-First.** Le code est conçu pour fonctionner dans les conditions réelles dès sa création : développer, déployer, observer, corriger, livrer.
+- **La simplicité avant l'échelle.** Un monolithe modulaire aux frontières de domaine claires, découpé en services uniquement lorsque c'est justifié.
+- **Sécurité dès la conception.** Moindre privilège, aucun secret dans le code source.
+- **Décisions documentées.** Les choix techniques significatifs sont consignés dans des Architecture Decision Records.
+- **Collaboration humains et IA.** Chaque repository porte un contexte d'ingénierie explicite pour les ingénieurs et les agents IA.
 
-## Technology overview
+## Aperçu technique
 
-Go, PostgreSQL and Redis on the backend; React Native and Next.js with TypeScript on the clients; OpenAPI contracts between them; Docker, Terraform and GitHub Actions for delivery. This baseline is provisional and evolves through recorded architecture decisions.
+Go, PostgreSQL et Redis côté backend ; React Native et Next.js en TypeScript côté clients ; contrats OpenAPI entre les deux ; conteneurs et GitHub Actions pour la livraison. Cette base est provisoire et évolue au fil des décisions d'architecture consignées.
 
-## Proprietary notice
+## Mention de propriété
 
-Copyright © GENIUS GROUPS SAS. All rights reserved.
-FaisChap source code, documentation and assets are proprietary. No license is granted to use, copy, modify or distribute them unless explicitly stated in writing by GENIUS GROUPS SAS.
+Copyright © GENIUS GROUPS SAS. Tous droits réservés.
+Le code source, la documentation et les éléments de FaisChap sont propriétaires. Aucune licence n'est accordée pour les utiliser, copier, modifier ou distribuer sans autorisation écrite explicite de GENIUS GROUPS SAS.

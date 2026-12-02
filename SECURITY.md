@@ -1,39 +1,39 @@
-# Security Policy
+# Politique de sécurité
 
-FaisChap handles commerce and payment-related data. Security issues are treated as a priority.
+FaisChap traite des données commerciales et liées aux paiements. Les problèmes de sécurité sont traités en priorité.
 
-## Reporting a vulnerability
+## Signaler une vulnérabilité
 
-**Do not open a public issue, discussion or pull request for a security vulnerability.**
+**N'ouvrez pas de ticket, de discussion ou de pull request publics pour une vulnérabilité.**
 
-- **Organization members:** use GitHub private vulnerability reporting on the affected repository (Security tab → Report a vulnerability), or contact an organization owner directly.
-- **External reporters:** use GitHub private vulnerability reporting on this repository: <https://github.com/FaisChap/.github/security/advisories/new>.
+- **Membres de l'organisation :** utilisez le signalement privé de vulnérabilité de GitHub sur le repository concerné (onglet Security → Report a vulnerability) ou contactez directement un propriétaire de l'organisation.
+- **Personnes externes :** utilisez le signalement privé de vulnérabilité de ce repository : <https://github.com/FaisChap/.github/security/advisories/new>.
 
-Include:
+Indiquez :
 
-- The affected repository, component or URL.
-- A description of the issue and its potential impact.
-- Steps to reproduce or a proof of concept.
-- Any suggested mitigation.
+- Le repository, le composant ou l'URL concernés.
+- Une description du problème et de son impact potentiel.
+- Les étapes de reproduction ou une preuve de concept.
+- Toute mesure d'atténuation suggérée.
 
-Never include real customer data, credentials or payment information in a report.
+N'incluez jamais de données clients réelles, d'identifiants ni d'informations de paiement dans un signalement.
 
-## What to expect
+## Ce à quoi vous attendre
 
-Reports are acknowledged and triaged by the organization owners. Response timelines and a formal disclosure policy are not yet defined and will be published here once approved by GENIUS GROUPS SAS.
+Les signalements sont accusés et triés par les propriétaires de l'organisation. Les délais de réponse et une politique de divulgation formelle ne sont pas encore définis ; ils seront publiés ici après approbation de GENIUS GROUPS SAS.
 
-## Scope
+## Périmètre
 
-All repositories of the FaisChap GitHub organization and the services built from them.
+Tous les repositories de l'organisation GitHub FaisChap et les services construits à partir d'eux.
 
-## Baseline requirements for contributors
+## Exigences de base pour les contributeurs
 
-- Never commit secrets, credentials, tokens, private keys or Terraform state.
-- Never log secrets, authentication tokens or full payment identifiers.
-- Never weaken authentication, authorization, input validation or payment verification controls.
-- Keep dependencies up to date and act on dependency alerts.
-- Report any suspected secret exposure immediately so it can be rotated.
+- Ne jamais commiter de secrets, identifiants, jetons, clés privées ni états Terraform.
+- Ne jamais journaliser de secrets, de jetons d'authentification ni d'identifiants de paiement complets.
+- Ne jamais affaiblir l'authentification, l'autorisation, la validation des entrées ni la vérification des paiements.
+- Maintenir les dépendances à jour et traiter les alertes de dépendances.
+- Signaler immédiatement toute exposition suspectée d'un secret afin qu'il soit renouvelé.
 
-## Supported versions
+## Versions prises en charge
 
-FaisChap is in its engineering foundation phase. No public release exists yet.
+FaisChap est en phase de fondation. Aucune version publique n'existe encore.
